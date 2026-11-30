@@ -2,11 +2,41 @@ import { useState } from "react";
 import { useLocation } from "react-router";
 import Header from "./Header";
 
+async function updateStatus(status) {
+
+  let username = localStorage.getItem('user');
+
+  console.log(username);  
+  console.log(status);  
+
+  try {
+
+  const response = await fetch("https://messaging-app-f3bk.onrender.com/status", {
+    method: "POST",
+    body: JSON.stringify({ username: username, status: status }),
+    headers: {
+      'Content-type': 'application/json', 
+      // 'authorization': 'Bearer '+localStorage.getItem('token')
+    },
+  });
+
+  let call = await response.json();
+
+  console.log(call);
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+}
+
 function Profile() {
   const user = useLocation().state.user;
   const chat = useLocation().state.chat;
 
-  const [status, setStatus] = useState(user.username);
+  const [status, setStatus] = useState(user.status);
   
   if (user) {
 
@@ -23,7 +53,8 @@ function Profile() {
           <div className="profName"><h1>{user.username}</h1></div>
 
           <div className="profStatus">
-
+          <form onSubmit={e => e.preventDefault()}>
+          
             <textarea 
               value={status}
               onChange={(e) => setStatus(e.target.value)}
@@ -31,14 +62,15 @@ function Profile() {
 
             <div><button 
               className="profBtn"
-              onClick={() => console.log(status)}
+              onClick={() => {
+                updateStatus(status);
+              }}
             >Update Profile</button></div>
 
+          </form>
           </div>
 
         </div>
-
-        
         
       </div>
 
@@ -55,7 +87,7 @@ function Profile() {
         <div className="profileGrid">
 
           <div className="profName"><h1>{user.username}</h1></div>
-          <div className="profStatus">description</div>
+          <div className="profStatus">{user.status}</div>
 
         </div>
         

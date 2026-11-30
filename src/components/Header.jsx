@@ -55,9 +55,6 @@ function Header({user, route, chat}) {
     
   } else if (route == 'profile') {
 
-  console.log('USER IS');
-  console.log(user);
-
     return(
 
     <div className="headerContainer profile"> 
