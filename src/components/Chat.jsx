@@ -53,11 +53,15 @@ function Chat() {
     fetchMessagesWrapper();
       
   }, [chat.id, remount])
+
+  console.log('CHATID IS');
+  console.log(chat.id);
+  
   
   return(
   <div className="chatContainer">
 
-    <Header route='chat' user={otherUser}></Header>
+    <Header route='chat' user={otherUser} chat={chat}></Header>
 
     <button
       className="refreshBtn"

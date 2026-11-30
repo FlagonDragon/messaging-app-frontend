@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 
-function Header({user, route}) {
+function Header({user, route, chat}) {
 
   const navigate = useNavigate();
 
@@ -16,7 +16,7 @@ function Header({user, route}) {
 
       <div 
         className="div2"
-        onClick={() => navigate(`/profile/${user.username}`, { state: user } )}
+        onClick={() => navigate(`/profile/${user.username}`, { state: {user: user} } )}
       >
         YOUR PROFILE
       </div>
@@ -44,9 +44,41 @@ function Header({user, route}) {
 
       <div 
         className="div3"
-        onClick={() => navigate(`/profile/${user.username}`, { state: user } )}
+        onClick={() => navigate(`/profile/${user.username}`, { state: {user, chat} } )}
       >
         PROFILE PIC
+      </div>
+              
+    </div>
+
+    )
+    
+  } else if (route == 'profile') {
+
+  console.log('USER IS');
+  console.log(user);
+
+    return(
+
+    <div className="headerContainer profile"> 
+
+      <div 
+        className="div1"
+        onClick={() => {
+
+          if (user.id == localStorage.getItem('id')) {
+            navigate(`/chats`);
+          } else {
+            navigate(`/chats/${chat.id}`, { state: {otherUser: user, chat} });
+          }
+
+        }}
+      >
+        «
+      </div>
+
+      <div className="div2">
+        BLANK SPACE IG
       </div>
               
     </div>

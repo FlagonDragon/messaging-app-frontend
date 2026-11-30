@@ -164,10 +164,26 @@ h3 {
     height: 35px;
 }
 
-/* a {
-    margin: 25px;
-    color: greenyellow;
-} */
+/* profile */
+
+.headerContainer.profile {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    grid-template-rows: 1fr;
+}
+ 
+.headerContainer.profile div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid blue;
+}
+
+.headerContainer.profile .div1 {
+    cursor: pointer;
+}
+
+/* log-in / sign-up */
 
 .formContainer {
     display: flex;
