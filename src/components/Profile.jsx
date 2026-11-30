@@ -19,11 +19,13 @@ function Profile() {
 
     <Header user={user} route='profile' chat={chat}></Header>
 
-    <div>
-      HEY FELLA, THIS IS {user.username}'s PROFILE PAGE'
+    <div className="profileGrid">
+
+      <div className="profPic">profile pic</div>
+      <div className="profName"><h1>{user.username}</h1></div>
+      <div className="profStatus">description</div>
     </div>
 
-    <div>LETS GOOOOOOOOOOOOOO</div>
     
   </div>
 
