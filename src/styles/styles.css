@@ -27,9 +27,10 @@ h3 {
 
 .headerContainer.chats {
     display: grid;
-    grid-template-columns: 1fr 150px;
+    grid-template-columns: 300px 1fr 150px;
     grid-template-rows: 1fr;
 }
+
  
 .headerContainer.chats div {
     display: flex;
@@ -38,7 +39,12 @@ h3 {
     border: 3px solid blue;
 }
 
-.headerContainer.chats .div2 {
+.headerContainer.chats .div1 {
+    padding-left: 15px;
+    cursor: pointer;
+}
+
+.headerContainer.chats .div3 {
     cursor: pointer;
 }
 
