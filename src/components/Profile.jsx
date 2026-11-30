@@ -1,37 +1,69 @@
+import { useState } from "react";
 import { useLocation } from "react-router";
 import Header from "./Header";
 
 function Profile() {
-
   const user = useLocation().state.user;
   const chat = useLocation().state.chat;
 
-  console.log('user is:');
-  console.log(user);
-
-  console.log('chatId is:');
-  console.log(chat);
+  const [status, setStatus] = useState(user.username);
   
   if (user) {
-  return(
 
-  <div className="profileContainer">
+    if (user.id == localStorage.getItem('id')) {
 
-    <Header user={user} route='profile' chat={chat}></Header>
+      return(
 
-    <div className="profileGrid">
+      <div className="profileContainer">
 
-      <div className="profPic">profile pic</div>
-      <div className="profName"><h1>{user.username}</h1></div>
-      <div className="profStatus">description</div>
-    </div>
+        <Header user={user} route='profile' chat={chat}></Header>
 
-    
-  </div>
+        <div className="profileGrid">
 
-  )
+          <div className="profName"><h1>{user.username}</h1></div>
+
+          <div className="profStatus">
+
+            <textarea 
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >{status}</textarea>
+
+            <div><button 
+              className="profBtn"
+              onClick={() => console.log(status)}
+            >Update Profile</button></div>
+
+          </div>
+
+        </div>
+
+        
+        
+      </div>
+
+      )
+
+    } else {
+
+      return(
+
+      <div className="profileContainer">
+
+        <Header user={user} route='profile' chat={chat}></Header>
+
+        <div className="profileGrid">
+
+          <div className="profName"><h1>{user.username}</h1></div>
+          <div className="profStatus">description</div>
+
+        </div>
+        
+      </div>
+
+      )
+    }
   }
-
 }
 
 export default Profile;
