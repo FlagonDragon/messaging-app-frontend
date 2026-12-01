@@ -115,14 +115,17 @@ function Header({user, route, chat}) {
       </div>
 
       <div className="div2">
-        <h1>{user.username}</h1>
+        <div className="nameContainer">
+          <h1>{user.username}</h1>
+          <div className="online chat"></div>
+        </div>
       </div>
 
       <div 
         className="div3"
         onClick={() => navigate(`/profile/${user.username}`, { state: {user, chat} } )}
       >
-        PROFILE PIC
+        Profile
       </div>
               
     </div>

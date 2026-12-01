@@ -48,6 +48,7 @@ async function fetchChats() {
 function Chats() {
   const [chats, setChats] = useState(null);
   const [localUser, setLocalUser] = useState(null);
+  const [online, setOnline] = useState(false);
 
   const navigate = useNavigate();
 
@@ -109,6 +110,8 @@ function Chats() {
 
       let otherUser = findOtherUser(chat.users);
 
+      let lastMsg = chat.messages[chat.messages.length-1];
+
       // console.log(otherUser.username);
       
       return (
@@ -118,7 +121,7 @@ function Chats() {
           onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser})}}
         >
 
-          <Preview username={otherUser.username}></Preview>
+          <Preview username={otherUser.username} lastMsg={lastMsg}></Preview>
 
         </div>
 
