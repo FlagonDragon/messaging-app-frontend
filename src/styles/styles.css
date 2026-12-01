@@ -94,6 +94,10 @@ h3 {
     left: 110%;
 }
 
+.online.true {
+    background-color: palegreen;
+}
+
 /* chat */
 
 .headerContainer.chat {

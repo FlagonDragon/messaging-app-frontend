@@ -48,7 +48,6 @@ async function fetchChats() {
 function Chats() {
   const [chats, setChats] = useState(null);
   const [localUser, setLocalUser] = useState(null);
-  const [online, setOnline] = useState(false);
 
   const navigate = useNavigate();
 
@@ -110,18 +109,66 @@ function Chats() {
 
       let otherUser = findOtherUser(chat.users);
 
-      let lastMsg = chat.messages[chat.messages.length-1];
+      let online = false;
 
-      // console.log(otherUser.username);
+      let lastMsg;
+
+      // find last message for preview
+      if (chat.messages.length > 0) {
+
+        lastMsg = chat.messages[chat.messages.length-1];
+
+      }
+
+
+      // find last otherUser message to calculate if still online
+      if (chat.messages.length > 0) {
+
+        let reversedMessages = [...chat.messages]
+
+        reversedMessages = reversedMessages.reverse();
+
+        console.log(chat.messages);
+        console.log(reversedMessages);
+
+        function checkLast(message) {
+          return message.username == otherUser.username;
+        }
+
+        let lastOtherMsg = reversedMessages.find(checkLast);
+
+        if (lastOtherMsg) {
+
+          console.log('last other user msg ');
+          console.log(lastOtherMsg);
+
+          let lastMsgTime = lastOtherMsg.timestamp;
+          let lastTimeParsed = Date.parse(lastMsgTime);
+
+          console.log(lastMsgTime);
+          
+          let currentTime = new Date();
+
+          let timeDiff = (currentTime - lastTimeParsed) / 1000;
+          
+          console.log(timeDiff);
+
+          if (timeDiff < 600) {
+            online = true;
+          }
+
+        }
+
+      }
       
       return (
       
         <div 
           key={otherUser.username} 
-          onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser})}}
+          onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser, online: online})}}
         >
 
-          <Preview username={otherUser.username} lastMsg={lastMsg}></Preview>
+          <Preview username={otherUser.username} lastMsg={lastMsg} online={online}></Preview>
 
         </div>
 

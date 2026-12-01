@@ -30,8 +30,11 @@ function Chat() {
 
   const otherUser = useLocation().state.otherUser;
 
+  const online = useLocation().state.online;
+
   console.log(chat);
   console.log(otherUser);
+  console.log(online);
 
   useEffect(() => {
       
@@ -61,7 +64,7 @@ function Chat() {
   return(
   <div className="chatContainer">
 
-    <Header route='chat' user={otherUser} chat={chat}></Header>
+    <Header route='chat' user={otherUser} chat={chat} online={online}></Header>
 
     <button
       className="refreshBtn"

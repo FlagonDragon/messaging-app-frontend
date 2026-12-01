@@ -1,4 +1,4 @@
-function Preview({ username, lastMsg }) {
+function Preview({ username, lastMsg, online }) {
 
     return(
 
@@ -7,12 +7,18 @@ function Preview({ username, lastMsg }) {
         <div className="div1">
             <div className="nameContainer">
                 <h2>{username}</h2>
-                <div className="online"></div>
+                <div className={online ? "online true" : "online"}></div>
             </div>
         </div>
 
         <div className="div2">
-            <p>{lastMsg.content}</p>
+
+            {lastMsg ? 
+                <p>{lastMsg.content}</p>
+                :
+                <p></p>
+            }
+
         </div>
         
     </div>

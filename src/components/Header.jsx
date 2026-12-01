@@ -31,7 +31,7 @@ async function createChat(newUser) {
 
 }
 
-function Header({user, route, chat}) {
+function Header({user, route, chat, online}) {
   const [showInput, setShowInput] = useState(false);
   const [newUser, setNewUser] = useState('');
   
@@ -117,7 +117,7 @@ function Header({user, route, chat}) {
       <div className="div2">
         <div className="nameContainer">
           <h1>{user.username}</h1>
-          <div className="online chat"></div>
+          <div className={online ? "online true chat" : "online chat"}></div>
         </div>
       </div>
 
