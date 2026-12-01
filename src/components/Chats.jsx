@@ -45,6 +45,52 @@ async function fetchChats() {
 
 };
 
+function checkOnline(chat, otherUser) {
+
+  // find last otherUser message to calculate if still online
+
+  if (chat.messages.length > 0) {
+
+    // in .find method first result is returned, so we reverse array to get latest message
+
+    let reversedMessages = [...chat.messages]
+    reversedMessages = reversedMessages.reverse();
+
+    function checkLast(message) {
+      // first element for which condition below is true will be returned
+      return message.username == otherUser.username;
+    }
+
+    let lastOtherMsg = reversedMessages.find(checkLast);
+
+    if (lastOtherMsg) {
+
+      // we take timestamp and parse it so that it is comparable with JS new Date
+      let lastMsgTime = lastOtherMsg.timestamp;
+      let lastTimeParsed = Date.parse(lastMsgTime);
+      
+      let currentTime = new Date();
+
+      //check difference for milliseconds and divide to get seconds
+      let timeDiff = (currentTime - lastTimeParsed) / 1000;
+      
+      // console.log(timeDiff);
+
+      // if message was less than 10 minutes ago, online is true
+      if (timeDiff < 600) {
+        return true;
+      }
+
+    }
+
+    return false;
+
+  }
+
+  return false;
+
+}
+
 function Chats() {
   const [chats, setChats] = useState(null);
   const [localUser, setLocalUser] = useState(null);
@@ -109,56 +155,13 @@ function Chats() {
 
       let otherUser = findOtherUser(chat.users);
 
-      let online = false;
+      let online = checkOnline(chat, otherUser);
 
       let lastMsg;
 
       // find last message for preview
       if (chat.messages.length > 0) {
-
         lastMsg = chat.messages[chat.messages.length-1];
-
-      }
-
-
-      // find last otherUser message to calculate if still online
-      if (chat.messages.length > 0) {
-
-        let reversedMessages = [...chat.messages]
-
-        reversedMessages = reversedMessages.reverse();
-
-        console.log(chat.messages);
-        console.log(reversedMessages);
-
-        function checkLast(message) {
-          return message.username == otherUser.username;
-        }
-
-        let lastOtherMsg = reversedMessages.find(checkLast);
-
-        if (lastOtherMsg) {
-
-          console.log('last other user msg ');
-          console.log(lastOtherMsg);
-
-          let lastMsgTime = lastOtherMsg.timestamp;
-          let lastTimeParsed = Date.parse(lastMsgTime);
-
-          console.log(lastMsgTime);
-          
-          let currentTime = new Date();
-
-          let timeDiff = (currentTime - lastTimeParsed) / 1000;
-          
-          console.log(timeDiff);
-
-          if (timeDiff < 600) {
-            online = true;
-          }
-
-        }
-
       }
       
       return (
