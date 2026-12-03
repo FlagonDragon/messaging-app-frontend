@@ -1,24 +1,46 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-async function postMessage(content, chatId, handleClick, navigate) {
+async function postMessage(content, chatId, image, handleClick, navigate) {
 
   let username = localStorage.getItem('user');
 
   console.log(content);  
   console.log(username);  
   console.log(chatId);  
+  console.log(image);  
 
   try {
 
-  const response = await fetch("https://messaging-app-f3bk.onrender.com/message", {
-    method: "POST",
-    body: JSON.stringify({ content: content, username: username, chatId: chatId }),
-    headers: {
-      'Content-type': 'application/json', 
-      // 'authorization': 'Bearer '+localStorage.getItem('token')
-    },
-  });
+    let response;
+
+    if (image) {
+
+      console.log('posting img');
+
+      response = await fetch("https://messaging-app-f3bk.onrender.com/message", {
+        method: "POST",
+        body: JSON.stringify({ username: username, chatId: chatId, image: true, source: content}),
+        headers: {
+          'Content-type': 'application/json', 
+          // 'authorization': 'Bearer '+localStorage.getItem('token')
+        },
+      });
+    
+    } else {
+
+      console.log('posting msg');
+
+      response = await fetch("https://messaging-app-f3bk.onrender.com/message", {
+        method: "POST",
+        body: JSON.stringify({ content: content, username: username, chatId: chatId }),
+        headers: {
+          'Content-type': 'application/json', 
+          // 'authorization': 'Bearer '+localStorage.getItem('token')
+        },
+      });
+
+    }
 
   let data = await response.json();
 
@@ -38,6 +60,7 @@ async function postMessage(content, chatId, handleClick, navigate) {
 
 function NewMessage({ chatId, handleClick }) {
   const [value, setValue] = useState("");
+  const [image, setImage] = useState(false);
 
   const navigate = useNavigate();
 
@@ -50,18 +73,33 @@ function NewMessage({ chatId, handleClick }) {
       <textarea
         className="messageArea"
         name="messageContent"
+        maxLength="500"
+        placeholder="Write message or fetchable URL"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
 
       <div>
+
         <button
           type='submit'
           onClick={() => {
-            postMessage(value, chatId, handleClick, navigate)
+            postMessage(value, chatId, image, handleClick, navigate)
             setValue("")
           }}
         >Submit</button>
+
+        <label for="imgCheck"> Is an image</label>
+        <input 
+          type="checkbox" 
+          id="imgCheck" 
+          name="imgCheck" 
+          value="true"
+          onClick={() => {
+            setImage(!image);
+          }}
+        ></input>
+
       </div>
 
     </form>

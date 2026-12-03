@@ -8,6 +8,7 @@ import Profile from "./components/Profile";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
+import Test from "./components/Test";
 
 const routes = [
   {
@@ -38,6 +39,11 @@ const routes = [
   {
     path: "log-in",
     element: <LogIn />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "test",
+    element: <Test />,
     errorElement: <ErrorPage />
   }
 ];
