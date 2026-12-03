@@ -55,13 +55,13 @@ function MessageDiv({message, localUser}) {
 
     {message.image == true ?
       <>
-      <div>Image:</div>
       <div className="imgDiv">
         <img
           src={imgSrc ? imgSrc : placeholder}
           width="200px"
         ></img>
       </div>
+      <div>{message.timestamp}</div>
       </> 
     :
       <>

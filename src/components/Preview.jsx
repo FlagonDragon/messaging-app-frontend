@@ -14,8 +14,15 @@ function Preview({ username, lastMsg, online }) {
         <div className="div2">
 
             {lastMsg ? 
-                <p>{lastMsg.content}</p>
-                :
+            
+                (lastMsg.image == true ? 
+                    <p>Image</p> 
+                    : 
+                    <p>{lastMsg.content}</p>
+                )
+                
+                : 
+            
                 <p></p>
             }
 
