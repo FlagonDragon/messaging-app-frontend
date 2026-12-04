@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import placeholder from "../assets/placeholderImg.png";
+import placeholder from "../assets/placeholder2.png";
 
 async function fetchImage(url) {
 
@@ -10,7 +10,11 @@ async function fetchImage(url) {
   // response.url instead of response.json() for imgs
   let imgSrc = response.url;
 
-  return imgSrc;
+  console.log(imgSrc);
+  console.log(typeof imgSrc);
+  
+  
+  return imgSrc || placeholder;
 
   } catch (error) {
 
@@ -22,7 +26,7 @@ async function fetchImage(url) {
 
 function MessageDiv({message, localUser}) {
   const [imgSrc, setImgSrc] = useState(null);
-  console.log(message);
+  // console.log(message);
 
   useEffect(() => {
     
@@ -58,7 +62,7 @@ function MessageDiv({message, localUser}) {
       <div className="imgDiv">
         <img
           src={imgSrc ? imgSrc : placeholder}
-          width="200px"
+          width={imgSrc ? "200px" : "90px"}
         ></img>
       </div>
       <div>{message.timestamp}</div>

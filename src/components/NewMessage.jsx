@@ -60,7 +60,6 @@ async function postMessage(content, chatId, image, handleClick, navigate) {
 
 function NewMessage({ chatId, handleClick }) {
   const [value, setValue] = useState("");
-  const [image, setImage] = useState(false);
 
   const navigate = useNavigate();
 
@@ -84,21 +83,18 @@ function NewMessage({ chatId, handleClick }) {
         <button
           type='submit'
           onClick={() => {
-            postMessage(value, chatId, image, handleClick, navigate)
+            postMessage(value, chatId, false, handleClick, navigate)
             setValue("")
           }}
-        >Submit</button>
+        >Submit Message</button>
 
-        <label for="imgCheck"> Is an image</label>
-        <input 
-          type="checkbox" 
-          id="imgCheck" 
-          name="imgCheck" 
-          value="true"
+        <button
+          type='submit'
           onClick={() => {
-            setImage(!image);
+            postMessage(value, chatId, true, handleClick, navigate)
+            setValue("")
           }}
-        ></input>
+        >Submit Image</button>
 
       </div>
 

@@ -47,7 +47,7 @@ async function fetchChats() {
 
 function checkOnline(chat, otherUser) {
 
-  // find last otherUser message to calculate if still online
+  // find last otherUser message to check if recent activity
 
   if (chat.messages.length > 0) {
 
