@@ -9,10 +9,6 @@ async function fetchImage(url) {
 
   // response.url instead of response.json() for imgs
   let imgSrc = response.url;
-
-  console.log(imgSrc);
-  console.log(typeof imgSrc);
-  
   
   return imgSrc || placeholder;
 

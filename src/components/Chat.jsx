@@ -57,9 +57,8 @@ function Chat() {
       
   }, [chat.id, remount])
 
-  console.log('CHATID IS');
-  console.log(chat.id);
-  
+  // console.log('CHATID IS');
+  // console.log(chat.id);
   
   return(
   <div className="chatContainer">

@@ -68,9 +68,8 @@ function Header({user, route, chat, online}) {
   const [newUser, setNewUser] = useState('');
 
   console.log(user);
-  console.log(user.online);
+  
   let currentOnlineDB = user.online;
-  console.log("currentOnlineDB is: "+currentOnlineDB);
   
   const [onlineDB, setOnlineDB] = useState(currentOnlineDB);
   

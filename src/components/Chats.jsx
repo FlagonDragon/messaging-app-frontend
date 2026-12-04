@@ -155,7 +155,7 @@ function Chats() {
     {chats && chats.map(chat => {
 
       let otherUser = findOtherUser(chat.users);
-
+      
       let online = checkOnline(chat, otherUser);
 
       let lastMsg;
@@ -168,7 +168,7 @@ function Chats() {
       return (
       
         <div 
-          key={otherUser.username} 
+          key={chat.id} 
           onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser, online: online})}}
         >
 
