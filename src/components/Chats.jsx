@@ -147,7 +147,8 @@ function Chats() {
   return(
   <>
 
-    <Header route='chats' user={localUser}></Header>
+    {/* wait for localUser to load otherwise we will miss online status in Header */}
+    {localUser && <Header route='chats' user={localUser}></Header>}
 
     <div className="chatsContainer">
 
@@ -171,7 +172,7 @@ function Chats() {
           onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser, online: online})}}
         >
 
-          <Preview username={otherUser.username} lastMsg={lastMsg} online={online}></Preview>
+          <Preview otherUser={otherUser} lastMsg={lastMsg} online={online}></Preview>
 
         </div>
 

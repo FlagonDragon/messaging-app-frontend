@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
+// "onlineDB" is online boolean from User in prismaDB. Plain "online" is based on recent activity
+
+let localUser = localStorage.getItem('user');
+
 async function createChat(newUser) {
 
-  let localUser = localStorage.getItem('user');
-
-  console.log(localUser);
+  console.log(localUser.username);
   console.log(newUser);  
 
   try {
 
   const response = await fetch("https://messaging-app-f3bk.onrender.com/chat", {
     method: "POST",
-    body: JSON.stringify({ username1: localUser, username2: newUser }),
+    body: JSON.stringify({ username1: localUser.username, username2: newUser }),
     headers: {
       'Content-type': 'application/json', 
       // 'authorization': 'Bearer '+localStorage.getItem('token')
@@ -31,9 +33,46 @@ async function createChat(newUser) {
 
 }
 
+async function updateOnline(newOnlineDB) {
+
+  let username = localStorage.getItem('user');
+
+  console.log(username);  
+  console.log(newOnlineDB);  
+
+  try {
+
+  const response = await fetch("https://messaging-app-f3bk.onrender.com/online", {
+    method: "POST",
+    body: JSON.stringify({ username: username, online: newOnlineDB }),
+    headers: {
+      'Content-type': 'application/json', 
+      // 'authorization': 'Bearer '+localStorage.getItem('token')
+    },
+  });
+
+  let call = await response.json();
+
+  console.log(call);
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+}
+
 function Header({user, route, chat, online}) {
   const [showInput, setShowInput] = useState(false);
   const [newUser, setNewUser] = useState('');
+
+  console.log(user);
+  console.log(user.online);
+  let currentOnlineDB = user.online;
+  console.log("currentOnlineDB is: "+currentOnlineDB);
+  
+  const [onlineDB, setOnlineDB] = useState(currentOnlineDB);
   
   const navigate = useNavigate();
 
@@ -60,6 +99,7 @@ function Header({user, route, chat, online}) {
 
             <button
               type='submit'
+              className="createChatBtn"
               onClick={async () => {
                 await createChat(newUser);
                 setNewUser('');
@@ -87,14 +127,20 @@ function Header({user, route, chat, online}) {
       }
 
       <div className="div2">
-        THESE ARE YOUR CHATS
+        <button
+          type='submit'
+          onClick={async () => {
+            await updateOnline(!onlineDB);
+            setOnlineDB(!onlineDB);
+          }}
+        >{onlineDB ? "Currently Online" : "Currently Offline"}</button>
       </div>
 
       <div 
         className="div3"
         onClick={() => navigate(`/profile/${user.username}`, { state: {user: user} } )}
       >
-        YOUR PROFILE
+        Profile
       </div>
               
     </div>
@@ -117,7 +163,8 @@ function Header({user, route, chat, online}) {
       <div className="div2">
         <div className="nameContainer">
           <h1>{user.username}</h1>
-          <div className={online ? "online true chat" : "online chat"}></div>
+          {/* check if user is online either through prisma DB field (user.online)  or by recent activity (online) */}
+          <div className={(user.online || online) ? "online true chat" : "online chat"}></div>
         </div>
       </div>
 
@@ -154,7 +201,7 @@ function Header({user, route, chat, online}) {
       </div>
 
       <div className="div2">
-        BLANK SPACE IG
+        
       </div>
               
     </div>

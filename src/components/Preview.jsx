@@ -1,4 +1,4 @@
-function Preview({ username, lastMsg, online }) {
+function Preview({ otherUser, lastMsg, online }) {
 
     return(
 
@@ -6,8 +6,9 @@ function Preview({ username, lastMsg, online }) {
 
         <div className="div1">
             <div className="nameContainer">
-                <h2>{username}</h2>
-                <div className={online ? "online true" : "online"}></div>
+                <h2>{otherUser.username}</h2>
+                {/* check if user is online either through prisma DB field (user.online)  or by recent activity (online) */}
+          <div className={(otherUser.online || online) ? "online true" : "online"}></div>
             </div>
         </div>
 
