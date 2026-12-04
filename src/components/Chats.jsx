@@ -101,20 +101,38 @@ function Chats() {
     navigate(`/chats/${chatId}`, { state });
   }
   
-  function findOtherUser(arr) {
+  function findOtherUser(arr, group) {
 
-    var otherUser;
+    if (group) {
 
-    arr.forEach(user => {
+      let otherUsers = [];
 
-      if (user.id != userId) {
-        otherUser = user;
-        return;
-      }
+      arr.forEach(user => {
 
-    });
-    
-    return otherUser;
+        if (user.id != userId) {
+          otherUsers.push(user);
+        }
+
+      });
+      
+      return otherUsers;
+
+    } else {
+
+      var otherUser;
+
+      arr.forEach(user => {
+
+        if (user.id != userId) {
+          otherUser = user;
+          return;
+        }
+
+      });
+      
+      return otherUser;
+
+    }
 
   }
 
@@ -154,29 +172,57 @@ function Chats() {
 
     {chats && chats.map(chat => {
 
-      let otherUser = findOtherUser(chat.users);
-      
-      let online = checkOnline(chat, otherUser);
+      if (chat.group) {
 
-      let lastMsg;
+        let otherUsers = findOtherUser(chat.users, true);
+        
+        let lastMsg;
 
-      // find last message for preview
-      if (chat.messages.length > 0) {
-        lastMsg = chat.messages[chat.messages.length-1];
+        // find last message for preview
+        if (chat.messages.length > 0) {
+          lastMsg = chat.messages[chat.messages.length-1];
+        }
+        
+        return (
+        
+          <div 
+            key={chat.id} 
+            onClick={() => {handleClick(chat.id, {chat: chat, otherUsers: otherUsers})}}
+          >
+
+            <Preview chat={chat} lastMsg={lastMsg} ></Preview>
+
+          </div>
+
+        )
+
+      } else {
+
+        let otherUser = findOtherUser(chat.users);
+        
+        let online = checkOnline(chat, otherUser);
+
+        let lastMsg;
+
+        // find last message for preview
+        if (chat.messages.length > 0) {
+          lastMsg = chat.messages[chat.messages.length-1];
+        }
+        
+        return (
+        
+          <div 
+            key={chat.id} 
+            onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser, online: online})}}
+          >
+
+            <Preview otherUser={otherUser} lastMsg={lastMsg} online={online}></Preview>
+
+          </div>
+
+        )
+
       }
-      
-      return (
-      
-        <div 
-          key={chat.id} 
-          onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUser, online: online})}}
-        >
-
-          <Preview otherUser={otherUser} lastMsg={lastMsg} online={online}></Preview>
-
-        </div>
-
-      )
 
     })}
 
