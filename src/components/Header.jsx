@@ -7,14 +7,14 @@ let localUser = localStorage.getItem('user');
 
 async function createChat(newUser) {
 
-  console.log(localUser.username);
+  console.log(localUser);
   console.log(newUser);  
 
   try {
 
   const response = await fetch("https://messaging-app-f3bk.onrender.com/chat", {
     method: "POST",
-    body: JSON.stringify({ username1: localUser.username, username2: newUser }),
+    body: JSON.stringify({ username1: localUser, username2: newUser }),
     headers: {
       'Content-type': 'application/json', 
       // 'authorization': 'Bearer '+localStorage.getItem('token')
@@ -136,7 +136,7 @@ function Header({user, route, chat, online, otherUsers}) {
           >Create chat</button>
 
           <button
-            onClick={() => navigate(`/createGroup`)}
+            onClick={() => navigate(`/create-group`)}
           >Create group chat</button>
 
         </div>

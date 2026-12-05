@@ -5,7 +5,7 @@ import { Navigate } from "react-router";
 import Chat from "./components/Chat";
 import Chats from "./components/Chats";
 import Profile from "./components/Profile";
-import CreateGroup from "./components/createGroup";
+import CreateGroup from "./components/CreateGroup";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
@@ -33,7 +33,7 @@ const routes = [
     errorElement: <ErrorPage />
   },
   {
-    path: "createGroup",
+    path: "create-group",
     element: <CreateGroup />,
     errorElement: <ErrorPage />
   },

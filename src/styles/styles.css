@@ -334,6 +334,28 @@ h3 {
     height: 30px;
 }
 
+/* createGroup */
+
+.createGroupContainer {
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.createGroupContainer button {
+    width: 110px;
+    height: 30px;
+    border: 2px solid black;
+    border-radius: 10px;
+    margin-top: 15px;
+    margin-left: 10px;
+}
+
+.createGroupContainer label {
+    margin: 10px;
+}
+
 /* log-in / sign-up */
 
 .formContainer {
@@ -344,6 +366,8 @@ h3 {
     margin: 25px;
     gap: 20px;
 }
+
+
 
 /* test */
 
