@@ -57,38 +57,82 @@ function Chat() {
       
   }, [chat.id, remount])
 
-  // console.log('CHATID IS');
-  // console.log(chat.id);
-  
-  return(
-  <div className="chatContainer">
+  if (chat.group) {
 
-    <Header route='chat' user={otherUser} chat={chat} online={online}></Header>
+    //GROUP CHAT
 
-    <button
-      className="refreshBtn"
-      onClick={() => setRemount(!remount)}
-    >Refresh</button> 
+    let otherUsers = otherUser;
 
-    {console.log(messages)}
+    // MAKE GROUP CHAT ROUTE IN HEADER AND USE CHAT.TITLE
+    // MAYBE INCLUDE OTHERUSERS FOR PROFILE OR IN HEADER ITSELF????
 
-    <div className="messagesContainer">
+    return(
+    <div className="chatContainer">
 
-    {messages && messages.map(message => {
+      <Header route='groupChat' chat={chat}></Header>
 
-      return (
-      // <div>{message.content}</div>
-      <MessageDiv key={message.id} message={message} localUser={message.username == localStorage.getItem('user')}></MessageDiv>
-      )
+      <button
+        className="refreshBtn"
+        onClick={() => setRemount(!remount)}
+      >Refresh</button> 
 
-    })} 
+      {console.log(messages)}
 
+      <div className="messagesContainer">
+
+      {messages && messages.map(message => {
+
+        return (
+
+          <MessageDiv key={message.id} message={message} localUser={message.username == localStorage.getItem('user')}group={true}></MessageDiv>
+
+        )
+
+      })} 
+
+      </div>
+
+      <NewMessage chatId={chat.id} handleClick={() => setRemount(!remount)}></NewMessage>
+      
     </div>
-
-    <NewMessage chatId={chat.id} handleClick={() => setRemount(!remount)}></NewMessage>
+    )
     
-  </div>
-  )
+  } else {
+  
+    // REGULAR CHAT
+
+    return(
+    <div className="chatContainer">
+
+      <Header route='chat' user={otherUser} chat={chat} online={online}></Header>
+
+      <button
+        className="refreshBtn"
+        onClick={() => setRemount(!remount)}
+      >Refresh</button> 
+
+      {console.log(messages)}
+
+      <div className="messagesContainer">
+
+      {messages && messages.map(message => {
+
+        return (
+
+          <MessageDiv key={message.id} message={message} localUser={message.username == localStorage.getItem('user')}></MessageDiv>
+
+        )
+
+      })} 
+
+      </div>
+
+      <NewMessage chatId={chat.id} handleClick={() => setRemount(!remount)}></NewMessage>
+      
+    </div>
+    )
+
+  }
 
 }
 

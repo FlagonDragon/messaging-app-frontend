@@ -68,8 +68,14 @@ function Header({user, route, chat, online}) {
   const [newUser, setNewUser] = useState('');
 
   console.log(user);
+
+  let currentOnlineDB;
+
+  if (chat && chat.group == false) {
   
-  let currentOnlineDB = user.online;
+    currentOnlineDB = user.online;
+
+  }
   
   const [onlineDB, setOnlineDB] = useState(currentOnlineDB);
   
@@ -164,6 +170,37 @@ function Header({user, route, chat, online}) {
           <h1>{user.username}</h1>
           {/* check if user is online either through prisma DB field (user.online)  or by recent activity (online) */}
           <div className={(user.online || online) ? "online true chat" : "online chat"}></div>
+        </div>
+      </div>
+
+      <div 
+        className="div3"
+        onClick={() => navigate(`/profile/${user.username}`, { state: {user, chat} } )}
+      >
+        Profile
+      </div>
+              
+    </div>
+
+    )
+    
+  } else if (route == 'groupChat') {
+
+    return(
+
+    <div className="headerContainer chat"> 
+
+      <div 
+        className="div1"
+        onClick={() => navigate(`/chats`)}
+      >
+        «
+      </div>
+
+      <div className="div2">
+        <div className="nameContainer">
+          <h1>{chat.title}</h1>
+          {/* check if user is online either through prisma DB field (user.online)  or by recent activity (online) */}
         </div>
       </div>
 

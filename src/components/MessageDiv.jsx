@@ -20,7 +20,7 @@ async function fetchImage(url) {
 
 };
 
-function MessageDiv({message, localUser}) {
+function MessageDiv({message, localUser, group}) {
   const [imgSrc, setImgSrc] = useState(null);
   // console.log(message);
 
@@ -55,6 +55,7 @@ function MessageDiv({message, localUser}) {
 
     {message.image == true ?
       <>
+      {(group && localUser == false) ? <div>{message.username+':'}</div> : <div></div>}
       <div className="imgDiv">
         <img
           src={imgSrc ? imgSrc : placeholder}
@@ -65,6 +66,7 @@ function MessageDiv({message, localUser}) {
       </> 
     :
       <>
+      {(group && localUser == false) ? <div>{message.username+':'}</div> : <div></div>}
       <div>{message.content}</div>
       <div>{message.timestamp}</div>
       </>

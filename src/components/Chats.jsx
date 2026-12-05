@@ -187,7 +187,7 @@ function Chats() {
         
           <div 
             key={chat.id} 
-            onClick={() => {handleClick(chat.id, {chat: chat, otherUsers: otherUsers})}}
+            onClick={() => {handleClick(chat.id, {chat: chat, otherUser: otherUsers})}}
           >
 
             <Preview chat={chat} lastMsg={lastMsg} ></Preview>
