@@ -69,7 +69,7 @@ function Chat() {
     return(
     <div className="chatContainer">
 
-      <Header route='groupChat' chat={chat}></Header>
+      <Header route='groupChat' chat={chat} otherUsers={otherUsers}></Header>
 
       <button
         className="refreshBtn"

@@ -122,10 +122,10 @@ h3 {
     display: grid;
     grid-template-columns: 150px 1fr 150px;
     grid-template-rows: 1fr;
-    cursor: pointer;
 }
  
-.headerContainer.chat div {
+/* display flex only for div1 and div2 so we can use grid on group chat */
+.headerContainer.chat div:nth-child(-n+2) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,6 +135,31 @@ h3 {
 .headerContainer.chat .div1 {
     font-size: 3.2rem;
     padding-bottom: 6px;
+    cursor: pointer;
+}
+
+.headerContainer.chat .div3.regular {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 3px solid blue; */
+}
+
+.headerContainer.chat .div3.group {
+    display: grid;
+    grid-template-columns: 2fr;
+    grid-template-rows: repeat(3, 1fr);
+    font-size: 1rem;
+    border-left: 3px solid black;
+    cursor: default;
+}
+
+.headerContainer.chat .div3.group div {
+    border-bottom: 2px solid black;
+    background-color: #AC1754;
+    color: white;
+    margin: 0px;
+    cursor: pointer;
 }
 
 .nameContainer {

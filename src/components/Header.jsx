@@ -63,7 +63,7 @@ async function updateOnline(newOnlineDB) {
 
 }
 
-function Header({user, route, chat, online}) {
+function Header({user, route, chat, online, otherUsers}) {
   const [showInput, setShowInput] = useState(false);
   const [newUser, setNewUser] = useState('');
 
@@ -143,7 +143,7 @@ function Header({user, route, chat, online}) {
 
       <div 
         className="div3"
-        onClick={() => navigate(`/profile/${user.username}`, { state: {user: user} } )}
+        onClick={() => navigate(`/profile/${user.username}`, { state: {user: user, otherUsers: otherUsers} } )}
       >
         Profile
       </div>
@@ -174,7 +174,7 @@ function Header({user, route, chat, online}) {
       </div>
 
       <div 
-        className="div3"
+        className="div3 regular"
         onClick={() => navigate(`/profile/${user.username}`, { state: {user, chat} } )}
       >
         Profile
@@ -203,12 +203,23 @@ function Header({user, route, chat, online}) {
           {/* check if user is online either through prisma DB field (user.online)  or by recent activity (online) */}
         </div>
       </div>
+      
+      <div className="div3 group">
+      
+        {otherUsers && otherUsers.map(otherUser => {
+          
+          return(
 
-      <div 
-        className="div3"
-        onClick={() => navigate(`/profile/${user.username}`, { state: {user, chat} } )}
-      >
-        Profile
+            <div
+              onClick={() => navigate(`/profile/${otherUser.username}`, { state: {user: otherUser, chat: chat, otherUsers: otherUsers} } )}
+            >
+              {otherUser.username}
+            </div>
+
+          )
+          
+        })}
+      
       </div>
               
     </div>
@@ -227,6 +238,8 @@ function Header({user, route, chat, online}) {
 
           if (user.id == localStorage.getItem('id')) {
             navigate(`/chats`);
+          } else if (otherUsers){
+            navigate(`/chats/${chat.id}`, { state: {otherUser: otherUsers, chat} });
           } else {
             navigate(`/chats/${chat.id}`, { state: {otherUser: user, chat} });
           }

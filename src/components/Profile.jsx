@@ -36,6 +36,16 @@ function Profile() {
   const user = useLocation().state.user;
   const chat = useLocation().state.chat;
 
+  const otherUsers = useLocation().state.otherUsers || false;
+
+  console.log('LOCATION STATE IS: ');
+  console.log(useLocation().state);
+  
+
+  console.log('OTHERUSERS IS: ');
+  console.log(otherUsers);
+  
+
   const [status, setStatus] = useState(user.status);
   
   if (user) {
@@ -82,7 +92,7 @@ function Profile() {
 
       <div className="profileContainer">
 
-        <Header user={user} route='profile' chat={chat}></Header>
+        <Header user={user} route='profile' chat={chat} otherUsers={otherUsers}></Header>
 
         <div className="profileGrid">
 
