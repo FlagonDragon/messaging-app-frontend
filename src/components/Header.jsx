@@ -113,6 +113,14 @@ function Header({user, route, chat, online, otherUsers}) {
               }}
             >Submit</button>
 
+            <button
+              type='submit'
+              className="createChatBtn"
+              onClick={async () => {
+                setShowInput(false);
+              }}
+            >Back</button>
+
           </form>
 
         </div>
@@ -126,6 +134,10 @@ function Header({user, route, chat, online, otherUsers}) {
           <button
             onClick={() => setShowInput(true)}
           >Create chat</button>
+
+          <button
+            onClick={() => navigate(`/createGroup`)}
+          >Create group chat</button>
 
         </div>
 

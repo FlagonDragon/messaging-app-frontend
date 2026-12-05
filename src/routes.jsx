@@ -5,6 +5,7 @@ import { Navigate } from "react-router";
 import Chat from "./components/Chat";
 import Chats from "./components/Chats";
 import Profile from "./components/Profile";
+import CreateGroup from "./components/createGroup";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
@@ -29,6 +30,11 @@ const routes = [
   {
     path: "profile/:username",
     element: <Profile />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "createGroup",
+    element: <CreateGroup />,
     errorElement: <ErrorPage />
   },
   {
