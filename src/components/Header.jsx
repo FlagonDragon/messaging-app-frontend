@@ -109,7 +109,7 @@ function Header({user, route, chat, online, otherUsers}) {
                 await createChat(newUser);
                 setNewUser('');
                 setShowInput(false);
-                location.reload();
+                // location.reload();
               }}
             >Submit</button>
 

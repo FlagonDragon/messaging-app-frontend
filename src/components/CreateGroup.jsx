@@ -121,7 +121,7 @@ function SignUp() {
                 type='submit'
                 onClick={async () => {
                     await createGroupChatAPI(groupName, username1, username2, username3, username4, username5, username6);
-                    // navigate(`/chats`);
+                    navigate(`/chats`);
                 }}  
             >
                 Create Group
