@@ -47,7 +47,7 @@ function SignUp() {
             <label>
                 Password: {' '}
                 <input
-                type="text"
+                type="password"
                 value={passwordValue}
                 onChange={(e) => setpasswordValue(e.target.value)}/>
             </label>

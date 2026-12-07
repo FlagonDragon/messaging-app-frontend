@@ -149,7 +149,7 @@ h3 {
 
 .headerContainer.chat .div3.group {
     display: grid;
-    grid-template-columns: 2fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(3, 1fr);
     font-size: 1rem;
     border-left: 3px solid black;
@@ -157,7 +157,10 @@ h3 {
 }
 
 .headerContainer.chat .div3.group div {
-    border-bottom: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
     background-color: #AC1754;
     color: white;
     margin: 0px;
@@ -367,6 +370,10 @@ h3 {
     gap: 20px;
 }
 
+.signUpLink a {
+    margin-left: 25px;
+    color: #FCF259;
+}
 
 
 /* test */

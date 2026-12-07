@@ -3,15 +3,11 @@ import { useNavigate } from "react-router";
 import Preview from "./Preview";
 import Header from "./Header";
 
-const userId = localStorage.getItem('id');
-
 async function fetchLocalUser() {
-
-  const localUsername = localStorage.getItem('user');
 
   try {
 
-  const response = await fetch(`https://messaging-app-f3bk.onrender.com/user/${localUsername}`)
+  const response = await fetch(`https://messaging-app-f3bk.onrender.com/user/${localStorage.getItem('user')}`);
 
   let userData = await response.json();
 
@@ -29,9 +25,13 @@ async function fetchChats() {
 
   try {
 
-  console.log(userId);
+  console.log('Bearer '+localStorage.getItem('token'));
   
-  const response = await fetch(`https://messaging-app-f3bk.onrender.com/user-chats/2`);
+  const response = await fetch(`https://messaging-app-f3bk.onrender.com/user-chats/${localStorage.getItem('id')}`, {
+    headers: {
+      'authorization': 'Bearer '+localStorage.getItem('token')
+    },
+  });
 
   let chatsData = await response.json();
   
@@ -109,7 +109,7 @@ function Chats() {
 
       arr.forEach(user => {
 
-        if (user.id != userId) {
+        if (user.id != localStorage.getItem('id')) {
           otherUsers.push(user);
         }
 
@@ -123,7 +123,7 @@ function Chats() {
 
       arr.forEach(user => {
 
-        if (user.id != userId) {
+        if (user.id != localStorage.getItem('id')) {
           otherUser = user;
           return;
         }

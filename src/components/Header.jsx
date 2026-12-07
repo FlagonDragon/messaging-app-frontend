@@ -46,8 +46,7 @@ async function updateOnline(newOnlineDB) {
     method: "POST",
     body: JSON.stringify({ username: username, online: newOnlineDB }),
     headers: {
-      'Content-type': 'application/json', 
-      // 'authorization': 'Bearer '+localStorage.getItem('token')
+      'Content-type': 'application/json'
     },
   });
 
@@ -109,7 +108,7 @@ function Header({user, route, chat, online, otherUsers}) {
                 await createChat(newUser);
                 setNewUser('');
                 setShowInput(false);
-                // location.reload();
+                location.reload();
               }}
             >Submit</button>
 

@@ -14,7 +14,7 @@ import Test from "./components/Test";
 const routes = [
   {
     path: "/",
-    element: <Navigate to="/chats" replace />,
+    element: <Navigate to="/log-in" replace />,
     errorElement: <ErrorPage />,
   },
   {
