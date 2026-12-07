@@ -25,6 +25,8 @@ async function createChat(newUser) {
 
   console.log(chat);
 
+  return chat;
+
   } catch (error) {
 
     console.log(error);
@@ -62,7 +64,7 @@ async function updateOnline(newOnlineDB) {
 
 }
 
-function Header({user, route, chat, online, otherUsers}) {
+function Header({user, route, chat, online, otherUsers, remountFunc}) {
   const [showInput, setShowInput] = useState(false);
   const [newUser, setNewUser] = useState('');
 
@@ -108,7 +110,8 @@ function Header({user, route, chat, online, otherUsers}) {
                 await createChat(newUser);
                 setNewUser('');
                 setShowInput(false);
-                location.reload();
+                // location.reload();
+                remountFunc();
               }}
             >Submit</button>
 

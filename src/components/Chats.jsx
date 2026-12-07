@@ -94,6 +94,7 @@ function checkOnline(chat, otherUser) {
 function Chats() {
   const [chats, setChats] = useState(null);
   const [localUser, setLocalUser] = useState(null);
+  const [remount, setRemount] = useState(false);
 
   const navigate = useNavigate();
 
@@ -157,7 +158,7 @@ function Chats() {
 
     setUpWrapper();
   
-  }, [])
+  }, [remount])
 
   console.log(chats);
   console.log(localUser);
@@ -166,7 +167,7 @@ function Chats() {
   <>
 
     {/* wait for localUser to load otherwise we will miss online status in Header */}
-    {localUser && <Header route='chats' user={localUser}></Header>}
+    {localUser && <Header route='chats' user={localUser} remountFunc={() => setRemount(!remount)}></Header>}
 
     <div className="chatsContainer">
 
