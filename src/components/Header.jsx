@@ -68,9 +68,9 @@ function Header({user, route, chat, online, otherUsers}) {
 
   console.log(user);
 
-  let currentOnlineDB;
+  let currentOnlineDB = undefined;
 
-  if (chat && chat.group == false) {
+  if (!chat) {
   
     currentOnlineDB = user.online;
 
